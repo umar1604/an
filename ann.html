@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Anniversary</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #ffe6f0, #fff);
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    .page {
+        display: none;
+        min-height: 100vh;
+        padding: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    h1 {
+        color: #d63384;
+        font-size: 1.9rem;
+        line-height: 1.3;
+        margin-bottom: 20px;
+        padding: 0 10px;
+    }
+
+    button {
+        padding: 14px 26px;
+        font-size: 1.1rem;
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    img {
+        width: 90%;
+        max-width: 280px;
+        border-radius: 18px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        margin: 20px 0;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 45px;
+        height: 65px;
+        border-radius: 50%;
+        animation: float 9s linear infinite;
+    }
+
+    .balloon::after {
+        content: "";
+        position: absolute;
+        top: 65px;
+        left: 50%;
+        width: 2px;
+        height: 35px;
+        background: #555;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-120vh); }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Tablet & Laptop enhancement */
+    @media (min-width: 768px) {
+        h1 {
+            font-size: 2.4rem;
+        }
+
+        img {
+            max-width: 320px;
+        }
+
+        button {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>To chaliye shuru krty hein 🎉</h1>
+    <button onclick="nextPage()">Click Karein</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h1>💖 Shadi Anniversary ki bohat bohat badhai ho 💖</h1>
+
+    <!-- Replace with your own image -->
+
+</div>
+
+<script>
+function nextPage() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    createBalloons();
+    createConfetti();
+}
+
+function createBalloons() {
+    for (let i = 0; i < 8; i++) {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.background = `hsl(${Math.random()*360},70%,60%)`;
+        b.style.animationDuration = (7 + Math.random()*4) + "s";
+        document.body.appendChild(b);
+    }
+}
+
+function createConfetti() {
+    for (let i = 0; i < 30; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random()*360},80%,60%)`;
+        c.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(c);
+    }
+}
+</script>
+
+</body>
+</html>
